@@ -40,56 +40,75 @@
         </button>
     </div>
 
-    <!-- ============ HEADER ============ -->
-    <header class="header" id="header">
-        <div class="container header-inner">
-            <a href="#top" class="logo" aria-label="NOVATECH BUSINESS - Accueil">
-                <span class="logo-mark" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-                        <path d="M4 26V6l12 20V6l12 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-                <span class="logo-text">
-                    <strong>NOVATECH</strong>
-                    <em>BUSINESS</em>
-                </span>
-            </a>
+    <!-- ============ FLOATING NAVBAR ============ -->
+    <header class="navbar" id="header" role="banner">
+        <!-- Scroll progress bar -->
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-            <nav class="nav" id="primaryNav" aria-label="Navigation principale">
-                <a href="#about">À propos</a>
-                <a href="#services">Services</a>
-                <a href="#advantages">Avantages</a>
-                <a href="#team">Équipe</a>
-                <a href="#projects">Réalisations</a>
-                <a href="#testimonials">Témoignages</a>
-                <a href="#contact">Contact</a>
-            </nav>
+        <!-- Logo module (floating) -->
+        <a href="#top" class="nav-module nav-logo" aria-label="NOVATECH BUSINESS - Accueil">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                    <path d="M4 26V6l12 20V6l12 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="logo-text">
+                <strong>NOVATECH</strong>
+                <em>BUSINESS</em>
+            </span>
+        </a>
 
-            <a href="#contact" class="btn btn-primary btn-sm header-cta">
-                <span class="material-symbols-rounded">mail</span>
-                Nous contacter
-            </a>
+        <!-- Navigation pill (center, floating) -->
+        <nav class="nav-module nav-pill" id="navPill" aria-label="Navigation principale">
+            <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+            <a href="#about" data-nav="about"><span>À propos</span></a>
+            <a href="#services" data-nav="services"><span>Services</span></a>
+            <a href="#advantages" data-nav="advantages"><span>Avantages</span></a>
+            <a href="#team" data-nav="team"><span>Équipe</span></a>
+            <a href="#projects" data-nav="projects"><span>Réalisations</span></a>
+            <a href="#testimonials" data-nav="testimonials"><span>Témoignages</span></a>
+        </nav>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
-                <span class="material-symbols-rounded">menu</span>
-            </button>
-        </div>
+        <!-- CTA module (floating) -->
+        <a href="#contact" class="nav-module nav-cta" aria-label="Nous contacter">
+            <span class="nav-cta-dot" aria-hidden="true"></span>
+            <span class="nav-cta-text">
+                <small>Disponible</small>
+                <strong>Nous contacter</strong>
+            </span>
+            <span class="nav-cta-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">arrow_outward</span>
+            </span>
+        </a>
 
-        <!-- Mobile Menu -->
+        <!-- Mobile toggle (floating, only on mobile) -->
+        <button class="nav-module nav-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span class="toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <!-- Mobile Menu (fullscreen panel) -->
         <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-            <nav aria-label="Navigation mobile">
-                <a href="#about">À propos</a>
-                <a href="#services">Services</a>
-                <a href="#advantages">Avantages</a>
-                <a href="#team">Équipe</a>
-                <a href="#projects">Réalisations</a>
-                <a href="#testimonials">Témoignages</a>
-                <a href="#contact">Contact</a>
-                <a href="#contact" class="btn btn-primary mobile-cta">
-                    <span class="material-symbols-rounded">mail</span>
-                    Nous contacter
-                </a>
-            </nav>
+            <div class="mobile-menu-inner">
+                <nav aria-label="Navigation mobile">
+                    <a href="#about"><span class="mm-num">01</span><span>À propos</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                    <a href="#services"><span class="mm-num">02</span><span>Services</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                    <a href="#advantages"><span class="mm-num">03</span><span>Avantages</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                    <a href="#team"><span class="mm-num">04</span><span>Équipe</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                    <a href="#projects"><span class="mm-num">05</span><span>Réalisations</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                    <a href="#testimonials"><span class="mm-num">06</span><span>Témoignages</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                    <a href="#contact"><span class="mm-num">07</span><span>Contact</span><span class="material-symbols-rounded">arrow_outward</span></a>
+                </nav>
+                <div class="mobile-menu-footer">
+                    <a href="#contact" class="btn btn-primary btn-block">
+                        <span class="material-symbols-rounded">mail</span>
+                        Demander un devis
+                    </a>
+                    <div class="mm-contact">
+                        <a href="tel:+33100000000"><span class="material-symbols-rounded">call</span> +33 1 00 00 00 00</a>
+                        <a href="mailto:contact@novatech-business.example"><span class="material-symbols-rounded">mail</span> contact@novatech-business.example</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 

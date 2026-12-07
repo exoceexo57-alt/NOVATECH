@@ -9,14 +9,22 @@
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // ---------- Header scroll effect ----------
+    // ---------- Navbar scroll state + progress bar ----------
     const header = document.getElementById('header');
     const backToTop = document.getElementById('backToTop');
+    const scrollProgress = document.getElementById('scrollProgress');
 
     function onScroll() {
         const y = window.scrollY;
-        if (header) header.classList.toggle('scrolled', y > 10);
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min((y / docH) * 100, 100) : 0;
+
+        if (header) {
+            header.classList.toggle('scrolled', y > 10);
+            header.classList.toggle('compact', y > 100);
+        }
         if (backToTop) backToTop.classList.toggle('visible', y > 400);
+        if (scrollProgress) scrollProgress.style.width = pct + '%';
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -27,39 +35,66 @@
         });
     }
 
+    // ---------- Nav pill: magnetic sliding indicator ----------
+    const navPill = document.getElementById('navPill');
+    const navIndicator = document.getElementById('navIndicator');
+
+    function moveIndicatorTo(el, hint) {
+        if (!navIndicator || !navPill || !el) return;
+        const pillRect = navPill.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        const x = r.left - pillRect.left;
+        navIndicator.style.width = r.width + 'px';
+        navIndicator.style.transform = 'translateX(' + x + 'px)';
+        navIndicator.classList.add('visible');
+        navIndicator.classList.toggle('active-hint', !!hint);
+    }
+    function hideIndicator() {
+        if (!navIndicator) return;
+        const activeLink = navPill && navPill.querySelector('a.active');
+        if (activeLink) {
+            moveIndicatorTo(activeLink, true);
+        } else {
+            navIndicator.classList.remove('visible');
+        }
+    }
+
+    if (navPill) {
+        navPill.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('mouseenter', () => moveIndicatorTo(a, false));
+            a.addEventListener('focus', () => moveIndicatorTo(a, false));
+        });
+        navPill.addEventListener('mouseleave', hideIndicator);
+        navPill.addEventListener('focusout', (e) => {
+            if (!navPill.contains(e.relatedTarget)) hideIndicator();
+        });
+    }
+
     // ---------- Mobile menu ----------
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
 
     function toggleMenu(force) {
+        if (!mobileMenu || !menuToggle) return;
         const willOpen = typeof force === 'boolean' ? force : !mobileMenu.classList.contains('open');
         mobileMenu.classList.toggle('open', willOpen);
         mobileMenu.setAttribute('aria-hidden', String(!willOpen));
         menuToggle.setAttribute('aria-expanded', String(willOpen));
-        const icon = menuToggle.querySelector('.material-symbols-rounded');
-        if (icon) icon.textContent = willOpen ? 'close' : 'menu';
+        menuToggle.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        document.body.style.overflow = willOpen ? 'hidden' : '';
     }
 
     if (menuToggle && mobileMenu) {
         menuToggle.addEventListener('click', () => toggleMenu());
-        // Close menu when a link is clicked
         mobileMenu.querySelectorAll('a').forEach((a) => {
             a.addEventListener('click', () => toggleMenu(false));
         });
-        // Close on outside click
-        document.addEventListener('click', (e) => {
-            if (!mobileMenu.classList.contains('open')) return;
-            if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-                toggleMenu(false);
-            }
-        });
-        // Close on Esc
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && mobileMenu.classList.contains('open')) toggleMenu(false);
         });
     }
 
-    // ---------- Smooth scroll for in-page anchors (header-offset aware) ----------
+    // ---------- Smooth scroll with offset for floating navbar ----------
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
@@ -67,7 +102,7 @@
             const target = document.querySelector(href);
             if (!target) return;
             e.preventDefault();
-            const top = target.getBoundingClientRect().top + window.scrollY - 80;
+            const top = target.getBoundingClientRect().top + window.scrollY - 100;
             window.scrollTo({ top, behavior: 'smooth' });
         });
     });
@@ -85,7 +120,7 @@
         }
     };
 
-    // ---------- Reveal on scroll (IntersectionObserver) ----------
+    // ---------- Reveal on scroll ----------
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && reveals.length) {
         const observer = new IntersectionObserver((entries) => {
@@ -167,7 +202,6 @@
     }
 
     if (form) {
-        // Live clearing on input
         form.querySelectorAll('input, textarea, select').forEach((el) => {
             el.addEventListener('input', () => clearError(el.name));
             el.addEventListener('change', () => clearError(el.name));
@@ -219,7 +253,6 @@
             }
 
             if (hasError) {
-                // Focus first error
                 const firstErr = form.querySelector('.error');
                 if (firstErr && typeof firstErr.focus === 'function') {
                     firstErr.focus();
@@ -228,7 +261,6 @@
                 return;
             }
 
-            // Simulate async send (no backend by design)
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span class="material-symbols-rounded">progress_activity</span> Envoi en cours...';
@@ -245,7 +277,6 @@
                 }
                 form.reset();
 
-                // Auto-hide success after a while
                 setTimeout(() => {
                     if (successMsg) successMsg.hidden = true;
                 }, 8000);
@@ -253,12 +284,12 @@
         });
     }
 
-    // ---------- Keep active nav link highlighted on scroll ----------
+    // ---------- Active section tracking (sliding indicator + link state) ----------
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav a[href^="#"]');
-    if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+    const pillLinks = navPill ? navPill.querySelectorAll('a[href^="#"]') : [];
+    if ('IntersectionObserver' in window && sections.length && pillLinks.length) {
         const map = new Map();
-        navLinks.forEach((a) => map.set(a.getAttribute('href').slice(1), a));
+        pillLinks.forEach((a) => map.set(a.getAttribute('href').slice(1), a));
 
         const secObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -266,11 +297,15 @@
                 const link = map.get(id);
                 if (!link) return;
                 if (entry.isIntersecting) {
-                    navLinks.forEach((l) => l.classList.remove('active'));
+                    pillLinks.forEach((l) => l.classList.remove('active'));
                     link.classList.add('active');
+                    // Only auto-move if nothing is being hovered
+                    if (navPill && !navPill.matches(':hover')) {
+                        moveIndicatorTo(link, true);
+                    }
                 }
             });
-        }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+        }, { threshold: 0.3, rootMargin: '-100px 0px -50% 0px' });
         sections.forEach((s) => secObserver.observe(s));
     }
 })();
