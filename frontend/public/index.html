@@ -1,113 +1,765 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="A product of emergent.sh" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14263D" />
+    <meta name="description" content="NOVATECH BUSINESS - Cabinet de conseil et solutions technologiques pour PME, entreprises et entrepreneurs. Demandez votre devis personnalisé." />
+    <meta name="keywords" content="conseil entreprise, transformation digitale, solutions technologiques, PME, consulting, stratégie, NOVATECH" />
+    <meta name="author" content="BelkaCreator" />
+    <meta name="robots" content="index, follow" />
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Emergent | Fullstack App</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <!-- Open Graph -->
+    <meta property="og:title" content="NOVATECH BUSINESS — Solutions Professionnelles & Conseil Stratégique" />
+    <meta property="og:description" content="Accélérez la croissance de votre entreprise avec des solutions sur mesure, modernes et performantes." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <title>NOVATECH BUSINESS — Solutions Professionnelles & Conseil Stratégique</title>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
-                api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
-    </body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+    <link rel="stylesheet" href="%PUBLIC_URL%/styles.css" />
+
+    <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+    <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+</head>
+<body>
+    <noscript>Ce site nécessite JavaScript pour une expérience optimale.</noscript>
+    <div id="root" style="display:none"></div>
+
+    <!-- ============ FICTION BANNER ============ -->
+    <div class="fiction-banner" id="fictionBanner" role="note">
+        <span class="material-symbols-rounded">info</span>
+        <span>Projet de portfolio — NOVATECH BUSINESS est une entreprise <strong>fictive</strong> créée par BelkaCreator.</span>
+        <button class="fiction-close" aria-label="Fermer la bannière" onclick="closeBanner()">
+            <span class="material-symbols-rounded">close</span>
+        </button>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#top" class="logo" aria-label="NOVATECH BUSINESS - Accueil">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                        <path d="M4 26V6l12 20V6l12 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="logo-text">
+                    <strong>NOVATECH</strong>
+                    <em>BUSINESS</em>
+                </span>
+            </a>
+
+            <nav class="nav" id="primaryNav" aria-label="Navigation principale">
+                <a href="#about">À propos</a>
+                <a href="#services">Services</a>
+                <a href="#advantages">Avantages</a>
+                <a href="#team">Équipe</a>
+                <a href="#projects">Réalisations</a>
+                <a href="#testimonials">Témoignages</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a href="#contact" class="btn btn-primary btn-sm header-cta">
+                <span class="material-symbols-rounded">mail</span>
+                Nous contacter
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+            <nav aria-label="Navigation mobile">
+                <a href="#about">À propos</a>
+                <a href="#services">Services</a>
+                <a href="#advantages">Avantages</a>
+                <a href="#team">Équipe</a>
+                <a href="#projects">Réalisations</a>
+                <a href="#testimonials">Témoignages</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="btn btn-primary mobile-cta">
+                    <span class="material-symbols-rounded">mail</span>
+                    Nous contacter
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="container hero-inner">
+            <div class="hero-content reveal">
+                <span class="eyebrow">
+                    <span class="dot"></span>
+                    Cabinet de conseil & solutions digitales
+                </span>
+                <h1 class="hero-title">
+                    Donnez à votre entreprise <span class="accent">une longueur d'avance.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    NOVATECH BUSINESS accompagne les PME, dirigeants et entrepreneurs exigeants dans leur transformation stratégique, opérationnelle et digitale — avec des solutions mesurables, élégantes et durables.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <span class="material-symbols-rounded">request_quote</span>
+                        Demander un devis
+                    </a>
+                    <a href="#services" class="btn btn-ghost-light btn-lg">
+                        Découvrir nos services
+                        <span class="material-symbols-rounded">arrow_forward</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats" aria-label="Chiffres clés">
+                    <div class="stat">
+                        <span class="stat-num" data-count="120">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Projets livrés</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="98">0</span><span class="stat-suffix">%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="12">0</span><span class="stat-suffix">ans</span>
+                        <span class="stat-label">D'expertise</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="35">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Experts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="Faire défiler">
+            <span class="material-symbols-rounded">keyboard_arrow_down</span>
+        </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-img-main">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80" alt="Équipe NOVATECH BUSINESS en réunion stratégique" loading="lazy" />
+                    </div>
+                    <div class="about-img-float">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Collaboration professionnelle" loading="lazy" />
+                    </div>
+                    <div class="about-badge">
+                        <span class="material-symbols-rounded">verified</span>
+                        <div>
+                            <strong>ISO 9001</strong>
+                            <span>Qualité certifiée*</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="section-label">À propos de nous</span>
+                    <h2 class="section-title">Un partenaire exigeant pour les entreprises qui voient loin.</h2>
+                    <p class="section-lead">
+                        Fondée sur une conviction simple — <strong>la clarté stratégique produit la performance</strong> — NOVATECH BUSINESS réunit consultants, designers et ingénieurs pour transformer les intuitions des dirigeants en résultats tangibles.
+                    </p>
+                    <p class="section-text">
+                        Nous intervenons sur l'ensemble du cycle de vie de vos projets : audit, cadrage, conception, implémentation et accompagnement. Notre approche s'appuie sur une méthode éprouvée, des indicateurs concrets et une transparence totale.
+                    </p>
+
+                    <ul class="about-points">
+                        <li>
+                            <span class="material-symbols-rounded">check_circle</span>
+                            Méthodologie éprouvée et orientée résultats
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded">check_circle</span>
+                            Équipe senior pluridisciplinaire
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded">check_circle</span>
+                            Engagement sur les délais et la qualité
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded">check_circle</span>
+                            Suivi personnalisé et transparent
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section section-alt" id="services">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-label">Nos services</span>
+                <h2 class="section-title">Des expertises complètes pour faire grandir votre activité.</h2>
+                <p class="section-lead">
+                    Six domaines d'excellence, un seul objectif : vous apporter des solutions concrètes, performantes et durables.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card reveal">
+                    <div class="service-icon"><span class="material-symbols-rounded">insights</span></div>
+                    <h3>Conseil stratégique</h3>
+                    <p>Audit, plan de transformation et feuille de route sur mesure pour accélérer votre croissance.</p>
+                    <a href="#contact" class="service-link">En savoir plus <span class="material-symbols-rounded">arrow_forward</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><span class="material-symbols-rounded">devices</span></div>
+                    <h3>Transformation digitale</h3>
+                    <p>Modernisation de vos processus, choix d'outils et accompagnement au changement.</p>
+                    <a href="#contact" class="service-link">En savoir plus <span class="material-symbols-rounded">arrow_forward</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><span class="material-symbols-rounded">code</span></div>
+                    <h3>Développement sur mesure</h3>
+                    <p>Applications web, mobiles et solutions métier taillées pour vos enjeux spécifiques.</p>
+                    <a href="#contact" class="service-link">En savoir plus <span class="material-symbols-rounded">arrow_forward</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><span class="material-symbols-rounded">campaign</span></div>
+                    <h3>Marketing & communication</h3>
+                    <p>Identité de marque, stratégie digitale et acquisition pour accélérer votre visibilité.</p>
+                    <a href="#contact" class="service-link">En savoir plus <span class="material-symbols-rounded">arrow_forward</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><span class="material-symbols-rounded">shield_lock</span></div>
+                    <h3>Cybersécurité</h3>
+                    <p>Audit de sécurité, mise en conformité et protection avancée de vos infrastructures.</p>
+                    <a href="#contact" class="service-link">En savoir plus <span class="material-symbols-rounded">arrow_forward</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><span class="material-symbols-rounded">query_stats</span></div>
+                    <h3>Data & analytique</h3>
+                    <p>Business intelligence, tableaux de bord et exploitation de la donnée pour mieux décider.</p>
+                    <a href="#contact" class="service-link">En savoir plus <span class="material-symbols-rounded">arrow_forward</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ADVANTAGES ============ -->
+    <section class="section" id="advantages">
+        <div class="container">
+            <div class="advantages-grid">
+                <div class="advantages-left reveal">
+                    <span class="section-label">Pourquoi NOVATECH</span>
+                    <h2 class="section-title">Quatre engagements qui changent tout.</h2>
+                    <p class="section-lead">
+                        Au-delà des livrables, nous construisons une relation de confiance où chaque décision est éclairée, chaque action mesurée et chaque résultat tangible.
+                    </p>
+                    <a href="#contact" class="btn btn-primary">
+                        <span class="material-symbols-rounded">handshake</span>
+                        Démarrer un projet
+                    </a>
+                </div>
+
+                <div class="advantages-right">
+                    <div class="advantage-item reveal">
+                        <div class="advantage-num">01</div>
+                        <div>
+                            <h3>Expertise senior</h3>
+                            <p>Une équipe expérimentée, formée aux meilleures pratiques et aux standards internationaux.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-item reveal">
+                        <div class="advantage-num">02</div>
+                        <div>
+                            <h3>Approche sur mesure</h3>
+                            <p>Chaque mission est unique. Nous adaptons notre méthode à votre contexte, vos équipes et vos objectifs.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-item reveal">
+                        <div class="advantage-num">03</div>
+                        <div>
+                            <h3>Transparence totale</h3>
+                            <p>Reporting régulier, indicateurs clairs et communication honnête à chaque étape du projet.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-item reveal">
+                        <div class="advantage-num">04</div>
+                        <div>
+                            <h3>Accompagnement durable</h3>
+                            <p>Au-delà de la livraison, nous assurons un suivi continu pour pérenniser vos acquis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="section section-alt" id="team">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-label">Notre équipe</span>
+                <h2 class="section-title">Des experts passionnés à votre service.</h2>
+                <p class="section-lead">
+                    Consultants, ingénieurs, designers et stratèges : des profils complémentaires au service d'un objectif commun — votre réussite.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <article class="team-card reveal">
+                    <div class="team-photo">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Portrait de Alexandre Moreau" loading="lazy" />
+                    </div>
+                    <div class="team-info">
+                        <h3>Alexandre Moreau</h3>
+                        <span class="team-role">Directeur général</span>
+                        <p>15 ans de conseil en stratégie auprès de PME et grands groupes européens.</p>
+                        <div class="team-socials" aria-label="Réseaux sociaux">
+                            <a href="#" aria-label="LinkedIn"><span class="material-symbols-rounded">link</span></a>
+                            <a href="#contact" aria-label="Email"><span class="material-symbols-rounded">mail</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="team-card reveal">
+                    <div class="team-photo">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Portrait de Sophie Lambert" loading="lazy" />
+                    </div>
+                    <div class="team-info">
+                        <h3>Sophie Lambert</h3>
+                        <span class="team-role">Directrice technique</span>
+                        <p>Architecte logiciel spécialiste des plateformes digitales à forte charge.</p>
+                        <div class="team-socials">
+                            <a href="#" aria-label="LinkedIn"><span class="material-symbols-rounded">link</span></a>
+                            <a href="#contact" aria-label="Email"><span class="material-symbols-rounded">mail</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="team-card reveal">
+                    <div class="team-photo">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Portrait de Julien Rossi" loading="lazy" />
+                    </div>
+                    <div class="team-info">
+                        <h3>Julien Rossi</h3>
+                        <span class="team-role">Lead consultant</span>
+                        <p>Transformation digitale et optimisation des processus métier.</p>
+                        <div class="team-socials">
+                            <a href="#" aria-label="LinkedIn"><span class="material-symbols-rounded">link</span></a>
+                            <a href="#contact" aria-label="Email"><span class="material-symbols-rounded">mail</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="team-card reveal">
+                    <div class="team-photo">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Portrait de Camille Dubois" loading="lazy" />
+                    </div>
+                    <div class="team-info">
+                        <h3>Camille Dubois</h3>
+                        <span class="team-role">Directrice marketing</span>
+                        <p>Stratégie de marque, communication intégrée et acquisition digitale.</p>
+                        <div class="team-socials">
+                            <a href="#" aria-label="LinkedIn"><span class="material-symbols-rounded">link</span></a>
+                            <a href="#contact" aria-label="Email"><span class="material-symbols-rounded">mail</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-label">Nos réalisations</span>
+                <h2 class="section-title">Une sélection de projets qui ont du sens.</h2>
+                <p class="section-lead">
+                    Chaque mission est l'occasion d'apporter une réponse unique à un défi concret. Voici quelques exemples représentatifs*.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Projet plateforme analytique" loading="lazy" />
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Data & BI</span>
+                        <h3>Plateforme analytique sur mesure</h3>
+                        <p>Centralisation des données commerciales et tableaux de bord décisionnels pour une PME industrielle.</p>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Projet transformation digitale" loading="lazy" />
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Transformation</span>
+                        <h3>Refonte digitale complète</h3>
+                        <p>Migration d'une suite d'outils métiers vers une architecture cloud moderne et sécurisée.</p>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Projet conseil stratégique" loading="lazy" />
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Conseil</span>
+                        <h3>Stratégie d'expansion européenne</h3>
+                        <p>Analyse de marché, positionnement et plan opérationnel pour une entreprise de services.</p>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Projet développement application" loading="lazy" />
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Développement</span>
+                        <h3>Application mobile B2B</h3>
+                        <p>Conception et développement d'une application de gestion commerciale pour force de vente itinérante.</p>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Projet cybersécurité" loading="lazy" />
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Cybersécurité</span>
+                        <h3>Audit & mise en conformité</h3>
+                        <p>Audit de sécurité complet et déploiement d'un plan de remédiation pour un acteur du secteur financier.</p>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Projet identité de marque" loading="lazy" />
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Marketing</span>
+                        <h3>Identité & stratégie de marque</h3>
+                        <p>Refonte complète de l'identité visuelle et du positionnement pour une marque premium.</p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="section-note">* Les projets présentés sont des exemples représentatifs à but d'illustration.</p>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section section-alt" id="testimonials">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-label">Témoignages</span>
+                <h2 class="section-title">Ce que nous aimerions entendre de nos clients.</h2>
+                <p class="section-lead">
+                    <strong>Témoignages fictifs à titre d'exemple</strong> — ils illustrent le type de retours que nous visons dans chaque collaboration.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <article class="testimonial-card reveal">
+                    <span class="example-badge">Exemple fictif</span>
+                    <div class="stars" aria-label="5 sur 5">
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                    </div>
+                    <blockquote>
+                        « Une équipe à l'écoute, rigoureuse et profondément engagée. NOVATECH a transformé notre vision en un plan concret et exécutable. »
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" aria-hidden="true">M</div>
+                        <div>
+                            <strong>Marie D.</strong>
+                            <span>Directrice d'une PME (persona illustratif)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial-card reveal">
+                    <span class="example-badge">Exemple fictif</span>
+                    <div class="stars">
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                    </div>
+                    <blockquote>
+                        « Un partenariat précieux. La qualité du conseil et la clarté des livrables ont dépassé nos attentes initiales. »
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" aria-hidden="true">T</div>
+                        <div>
+                            <strong>Thomas R.</strong>
+                            <span>Entrepreneur indépendant (persona illustratif)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="testimonial-card reveal">
+                    <span class="example-badge">Exemple fictif</span>
+                    <div class="stars">
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="material-symbols-rounded">star</span>
+                    </div>
+                    <blockquote>
+                        « Professionnalisme, pragmatisme et créativité. Les consultants ont parfaitement compris nos enjeux dès la première rencontre. »
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" aria-hidden="true">A</div>
+                        <div>
+                            <strong>Amélie P.</strong>
+                            <span>Responsable innovation (persona illustratif)</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-wrapper reveal">
+                <div class="cta-content">
+                    <span class="section-label light">Prêt à passer à l'action&nbsp;?</span>
+                    <h2>Parlons de votre projet aujourd'hui.</h2>
+                    <p>Un devis gratuit, une réponse rapide et un échange sans engagement avec un consultant senior.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="#contact" class="btn btn-white btn-lg">
+                        <span class="material-symbols-rounded">request_quote</span>
+                        Demander un devis gratuit
+                    </a>
+                    <a href="tel:+33100000000" class="btn btn-ghost-light btn-lg">
+                        <span class="material-symbols-rounded">call</span>
+                        +33 1 00 00 00 00
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Démarrons une conversation.</h2>
+                <p class="section-lead">
+                    Décrivez-nous votre projet ou vos questions. Un consultant vous recontacte sous 24h ouvrées.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Coordonnées</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="material-symbols-rounded">location_on</span>
+                            <div>
+                                <strong>Adresse</strong>
+                                <a href="https://maps.google.com" target="_blank" rel="noopener">12 avenue des Affaires, 75008 Paris, France</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded">call</span>
+                            <div>
+                                <strong>Téléphone</strong>
+                                <a href="tel:+33100000000">+33 1 00 00 00 00</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded">mail</span>
+                            <div>
+                                <strong>Email</strong>
+                                <a href="mailto:contact@novatech-business.example">contact@novatech-business.example</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="material-symbols-rounded">schedule</span>
+                            <div>
+                                <strong>Horaires</strong>
+                                <span>Lun — Ven : 9h00 — 18h30</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="contact-socials">
+                        <strong>Suivez-nous</strong>
+                        <div class="socials">
+                            <a href="#" aria-label="LinkedIn" class="social-btn"><span class="material-symbols-rounded">business_center</span></a>
+                            <a href="#" aria-label="Twitter / X" class="social-btn"><span class="material-symbols-rounded">tag</span></a>
+                            <a href="#" aria-label="Facebook" class="social-btn"><span class="material-symbols-rounded">thumb_up</span></a>
+                            <a href="#" aria-label="Instagram" class="social-btn"><span class="material-symbols-rounded">photo_camera</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form reveal" id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nom complet *</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Jean Dupont" />
+                            <span class="form-error" data-for="name"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email professionnel *</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="jean.dupont@entreprise.com" />
+                            <span class="form-error" data-for="email"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Entreprise</label>
+                            <input type="text" id="company" name="company" autocomplete="organization" placeholder="Nom de votre entreprise" />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+33 6 00 00 00 00" />
+                            <span class="form-error" data-for="phone"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">— Sélectionnez un sujet —</option>
+                            <option value="devis">Demande de devis</option>
+                            <option value="conseil">Conseil stratégique</option>
+                            <option value="digital">Transformation digitale</option>
+                            <option value="dev">Développement sur mesure</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                        <span class="form-error" data-for="subject"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Votre message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Décrivez-nous votre projet, vos enjeux ou vos questions..."></textarea>
+                        <span class="form-error" data-for="message"></span>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="consent" name="consent" required />
+                        <label for="consent">J'accepte que mes informations soient utilisées pour me recontacter. *</label>
+                        <span class="form-error" data-for="consent"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
+                        <span class="material-symbols-rounded">send</span>
+                        Envoyer le message
+                    </button>
+                    <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+                        <span class="material-symbols-rounded">check_circle</span>
+                        Merci ! Votre message a bien été envoyé. Nous vous recontactons sous 24h ouvrées.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="#top" class="logo logo-light">
+                        <span class="logo-mark" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                                <path d="M4 26V6l12 20V6l12 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="logo-text">
+                            <strong>NOVATECH</strong>
+                            <em>BUSINESS</em>
+                        </span>
+                    </a>
+                    <p>Cabinet de conseil et solutions technologiques premium pour entreprises exigeantes.</p>
+                    <div class="socials">
+                        <a href="#" aria-label="LinkedIn" class="social-btn"><span class="material-symbols-rounded">business_center</span></a>
+                        <a href="#" aria-label="Twitter" class="social-btn"><span class="material-symbols-rounded">tag</span></a>
+                        <a href="#" aria-label="Facebook" class="social-btn"><span class="material-symbols-rounded">thumb_up</span></a>
+                        <a href="#" aria-label="Instagram" class="social-btn"><span class="material-symbols-rounded">photo_camera</span></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Équipe</a></li>
+                        <li><a href="#projects">Réalisations</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Conseil stratégique</a></li>
+                        <li><a href="#services">Transformation digitale</a></li>
+                        <li><a href="#services">Développement sur mesure</a></li>
+                        <li><a href="#services">Cybersécurité</a></li>
+                        <li><a href="#services">Data & analytique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-contact">
+                        <li><span class="material-symbols-rounded">location_on</span> 12 avenue des Affaires, 75008 Paris</li>
+                        <li><a href="tel:+33100000000"><span class="material-symbols-rounded">call</span> +33 1 00 00 00 00</a></li>
+                        <li><a href="mailto:contact@novatech-business.example"><span class="material-symbols-rounded">mail</span> contact@novatech-business.example</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="year"></span> NOVATECH BUSINESS — Entreprise <strong>fictive</strong> créée pour le portfolio de <strong>BelkaCreator</strong>. Tous droits réservés.</p>
+                <div class="footer-legal">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">CGV</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ WHATSAPP FLOAT ============ -->
+    <a href="https://wa.me/33100000000?text=Bonjour%20NOVATECH%20BUSINESS%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20services." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactez-nous sur WhatsApp">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.6l7.9-2.1c2.3 1.2 4.9 1.9 7.8 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.6c-2.5 0-5-.7-7.1-2l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.4-2.2-2.1-4.7-2.1-7.3 0-7.3 6-13.3 13.3-13.3S29.2 8.7 29.2 16 23.2 29 16 29zm7.3-9.8c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.8.2-.3.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5s-1.4 1.4-1.4 3.4 1.5 3.9 1.7 4.2c.2.3 2.9 4.4 7 6.2 1 .4 1.7.7 2.3.9.9.3 1.8.3 2.5.2.8-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/>
+        </svg>
+    </a>
+
+    <!-- ============ BACK TO TOP ============ -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+        <span class="material-symbols-rounded">arrow_upward</span>
+    </button>
+
+    <script src="%PUBLIC_URL%/script.js"></script>
+</body>
 </html>
